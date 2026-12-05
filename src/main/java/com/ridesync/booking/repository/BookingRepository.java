@@ -36,4 +36,5 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     int transitionAllForRide(@Param("rideId") Long rideId,
                              @Param("fromStatus") Booking.Status fromStatus,
                              @Param("toStatus") Booking.Status toStatus);
+    long countByRideIdAndStatus(Long rideId, Booking.Status status);
 }
