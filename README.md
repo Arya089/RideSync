@@ -17,6 +17,11 @@ Built solo with Java and Spring Boot.
 - **Stateless JWT authentication** with role-based access (`DRIVER`, `PASSENGER`).
 - **Containerised and CI-checked:** one command runs the whole stack in Docker, and GitHub Actions runs the tests and builds the image on every push.
 
+## Frontend
+
+A React 19 and TypeScript single-page app in `frontend/` (Vite, Tailwind CSS, React Router, Leaflet with OpenStreetMap tiles). Passengers search for rides, book seats, pay (a demo payment while `PAYMENT_MOCK=true`), cancel, and watch the driver live on a map. Drivers post rides, start and complete them, and share their location.
+
+The production build is bundled into the Spring Boot image, so one container serves both the API and the app at `http://localhost:8080`. For development, run `npm run dev` inside `frontend/`; it proxies `/api`, `/ws` and `/actuator` to the backend.
 ## Tech stack
 
 | Area | Technology |
@@ -25,6 +30,7 @@ Built solo with Java and Spring Boot.
 | Database | PostgreSQL 16 with PostGIS 3.4 (Hibernate Spatial) |
 | Cache / locking | Redis 7 |
 | Real time | Spring WebSocket |
+| Frontend | React 19, TypeScript, Vite, Tailwind CSS, Leaflet |
 | Auth | Spring Security, JWT (jjwt), BCrypt |
 | Payments | Razorpay (orders API; mock mode for local development) |
 | Messaging | Apache Kafka (provisioned in Docker Compose, see roadmap) |
@@ -122,6 +128,7 @@ Limitation: connected sessions are tracked in memory, which is correct for one s
 | POST | `/api/payments/verify` | passenger | Verify the client-side payment signature |
 | GET | `/api/payments/history` | passenger | Payment history |
 | POST | `/api/payments/webhook` | public (HMAC) | Gateway webhook |
+| POST | `/api/payments/mock-pay` | passenger (mock mode only) | Demo payment that runs the real initiate and verify flow server-side |
 | WS | `/ws/location/{rideId}?token=` | driver or confirmed passenger | Live location stream |
 
 ## Running locally
@@ -197,7 +204,7 @@ Tested end to end against a running instance:
 
 ## Known limitations and roadmap
 
-- Payment runs in **mock mode** by default; real Razorpay checkout needs a frontend widget.
+- Payment runs in **mock mode** by default; real Razorpay checkout needs the Razorpay widget added to the frontend.
 - Refunds are flagged (`REFUND_REQUIRED`) but not yet issued automatically, and cancelling a paid booking does not trigger a refund yet.
 - Kafka is provisioned in Docker Compose but not wired into the application yet; planned for ride and booking events.
 - Live-tracking sessions are held in memory (single instance); scaling out would use Redis pub/sub.
