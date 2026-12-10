@@ -16,13 +16,25 @@ export default function Layout() {
           <div className="flex items-center gap-6">
             <span className="text-xl font-bold text-orange-600">RideSync</span>
             <nav className="flex gap-4 text-sm">
-              <NavLink to="/" end className={navClass}>
-                {user?.role === 'DRIVER' ? 'Home' : 'Find a ride'}
-              </NavLink>
               {user?.role === 'PASSENGER' && (
-                <NavLink to="/bookings" className={navClass}>
-                  My bookings
-                </NavLink>
+                <>
+                  <NavLink to="/" end className={navClass}>
+                    Find a ride
+                  </NavLink>
+                  <NavLink to="/bookings" className={navClass}>
+                    My bookings
+                  </NavLink>
+                </>
+              )}
+              {user?.role === 'DRIVER' && (
+                <>
+                  <NavLink to="/my-rides" className={navClass}>
+                    My rides
+                  </NavLink>
+                  <NavLink to="/post" className={navClass}>
+                    Post a ride
+                  </NavLink>
+                </>
               )}
             </nav>
           </div>

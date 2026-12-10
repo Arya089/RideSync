@@ -92,6 +92,14 @@ export default function BookingsPage() {
                 </div>
                 <StatusBadge status={b.status} />
               </div>
+              {b.status === 'CONFIRMED' && (
+                <Link
+                  to={'/track/' + b.rideId}
+                  className="mt-3 inline-block text-sm text-orange-600 hover:underline"
+                >
+                  Track this ride live
+                </Link>
+              )}
               {active && (
                 <div className="mt-3 flex gap-2">
                   {b.status === 'PENDING' && (
